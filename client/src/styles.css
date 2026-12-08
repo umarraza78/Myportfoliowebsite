@@ -3751,3 +3751,192 @@ section {
     .det, .vs-car, .vs-walker, .vs-bob, .vs-leg { animation: none !important; opacity: 1 !important; }
     .vs-car { transform: translateX(-40px); }
 }
+
+/* =========================================
+   RESPONSIVE LAYER — phones, tablets, large screens
+   (kept last so it overrides the rules above)
+   ========================================= */
+img, video, svg { max-width: 100%; }
+
+/* hamburger toggle — hidden on desktop */
+.menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 1.25rem;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.menu-toggle svg { width: 1.2rem; height: 1.2rem; }
+.menu-backdrop { display: none; }
+
+/* very wide screens: keep content from stretching edge to edge */
+@media (min-width: 1600px) {
+    .header { padding-left: calc((100vw - 1440px) / 2); padding-right: calc((100vw - 1440px) / 2); }
+    .home { padding-left: calc((100vw - 1440px) / 2); padding-right: calc((100vw - 1440px) / 2); }
+}
+
+/* tablet + phone: collapsible menu */
+@media (max-width: 900px) {
+    .header { padding: 10px 5%; flex-wrap: nowrap; }
+
+    .menu-toggle { display: inline-flex; }
+
+    .navbar {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        flex-wrap: nowrap;
+        gap: 0;
+        padding: 0.5rem 5% 1.2rem;
+        background: #fff;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 18px 30px -18px rgba(20, 20, 20, 0.25);
+        max-height: calc(100vh - 64px);
+        max-height: calc(100dvh - 64px);
+        overflow-y: auto;
+        /* hidden until opened */
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+        z-index: 2;
+    }
+    .navbar.open { visibility: visible; opacity: 1; transform: none; }
+
+    .navbar a {
+        font-size: 1rem;
+        padding: 0.85rem 0.25rem;
+        border-bottom: 1px solid var(--border);
+        opacity: 1;
+        animation: none;
+    }
+    .navbar a::after { display: none; }
+    .navbar a.navbar-cv-btn {
+        margin-top: 1rem;
+        border-bottom: none;
+        text-align: center;
+        padding: 0.75rem 1rem !important;
+        font-size: 1rem !important;
+    }
+
+    /* dim the page behind the open menu (absolute: the header's backdrop-filter
+       makes it the containing block for fixed children) */
+    .menu-open .menu-backdrop {
+        display: block;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(20, 20, 20, 0.35);
+        z-index: 1;
+    }
+}
+
+/* tablet + phone: sections size to their content (no empty full-screen gaps) */
+@media (max-width: 991px) {
+    section,
+    .skills,
+    .projects,
+    .certificates-section {
+        min-height: auto;
+        padding-top: 5rem;
+        padding-bottom: 3rem;
+    }
+    .home {
+        min-height: auto;
+        padding-top: 6.5rem;
+        gap: 2rem;
+    }
+    .hero-cv-btns { justify-content: center; }
+    .project-toggle { margin-top: -0.5rem; }
+}
+
+/* phones */
+@media (max-width: 600px) {
+    section,
+    .skills,
+    .projects,
+    .certificates-section {
+        padding-left: 5%;
+        padding-right: 5%;
+        padding-top: 4rem;
+    }
+    .home { padding-top: 6rem; }
+    .heading { margin-bottom: 2rem; }
+
+    /* hero */
+    .role-card { max-width: 100%; }
+    .role-card-page { min-width: 0; width: min(380px, 90vw); padding: 1rem 1.4rem; }
+    .role-card-title { white-space: normal; font-size: clamp(1.2rem, 6vw, 1.6rem); }
+    .role-card-rings { left: 12px; right: 12px; }
+    .hero-cv-btns { gap: 0.75rem; }
+    .hero-cv-btn { flex: 1 1 150px; justify-content: center; padding: 0.72rem 1.2rem; }
+
+    /* about pillars */
+    .pillar-logos { padding: 0.8rem 0.5rem; gap: 6px; }
+    .pillar-logos span { width: 32px; height: 32px; }
+    .pillar-body { padding: 1rem 1.1rem; }
+
+    /* projects: show the full screenshot at its natural shape */
+    .portfolio-box-image {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 10;
+    }
+    .portfolio-box-content { padding: 1.4rem 1.2rem; }
+    .portfolio-box-link { padding: 0.6rem 1.2rem; }
+    .portfolio-box:hover,
+    .pillar:hover { transform: none; }
+
+    /* certificates */
+    .cert-grid { grid-template-columns: 1fr; }
+    .cert-card img { height: auto; aspect-ratio: 4 / 3; }
+
+    /* back-to-top button smaller and tucked in the corner */
+    .footer-iconTop { bottom: 1rem; right: 1rem; }
+    .footer-iconTop a { padding: 0.55rem; border-radius: 0.7rem; }
+    .footer-iconTop a svg { width: 1.3rem; height: 1.3rem; }
+
+    /* service page: the vision scene keeps its full picture */
+    .scene-vision { height: auto; }
+    .scene-vision .vision-frame { position: relative; inset: auto; aspect-ratio: 480 / 300; }
+    .scene-vision .vision-legend { position: relative; margin-top: 12px; }
+}
+
+/* project toggle on narrow phones */
+@media (max-width: 420px) {
+    .project-toggle button {
+        white-space: normal;
+        line-height: 1.2;
+        text-align: center;
+        font-size: 0.74rem;
+        padding: 0.6rem 0.4rem;
+        min-width: 0;
+    }
+    .project-toggle button svg { flex-shrink: 0; }
+}
+
+/* very small phones (≤360px) */
+@media (max-width: 360px) {
+    .home-content h1 { font-size: 1.6rem; }
+    .doors-row { gap: 0.8rem; }
+    .door-caption strong { font-size: 0.85rem; }
+    .skills-list { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* phones in landscape: short viewport */
+@media (max-height: 500px) and (orientation: landscape) {
+    .home { min-height: auto; padding-top: 5.5rem; }
+    .navbar { max-height: calc(100vh - 60px); }
+}
