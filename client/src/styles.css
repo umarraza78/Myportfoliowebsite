@@ -1644,9 +1644,22 @@ section {
     display: flex;
     width: max-content;
     animation: marquee 38s linear infinite;
+    will-change: transform;
 }
 
-.skills-marquee:hover .skills-track,
+/* tablets and phones: smaller screen, so move faster to feel lively */
+@media (max-width: 900px) {
+    .skills-track { animation-duration: 24s; }
+}
+@media (max-width: 480px) {
+    .skills-track { animation-duration: 18s; }
+}
+
+/* hover-pause only on real mouse devices; on touch screens :hover "sticks"
+   after a tap. Tapping a card still pauses via .is-paused. */
+@media (hover: hover) and (pointer: fine) {
+    .skills-marquee:hover .skills-track { animation-play-state: paused; }
+}
 .skills-marquee.is-paused .skills-track {
     animation-play-state: paused;
 }
