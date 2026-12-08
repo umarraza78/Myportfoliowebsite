@@ -5,11 +5,14 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
+import Doors from './components/Doors';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
 import Certificates from './components/Certificates';
 import ParticlesBackground from './components/ParticlesBackground';
 import ProjectDetail from './components/ProjectDetail';
+import ServicePage from './components/ServicePage';
+import StartProject from './components/StartProject';
 import './styles.css';
 
 function Home() {
@@ -39,7 +42,7 @@ function Home() {
 
     // Tag all headings and major elements
     document.querySelectorAll(
-      '.heading, .portfolio-box, .pillar, .skills-group, .about-content > p, .reveal'
+      '.heading, .pillar, .skills-group, .about-content > p, .reveal'
     ).forEach((el, i) => {
       el.classList.add('reveal');
       if (i % 3 === 0) el.classList.add('reveal-left');
@@ -64,6 +67,7 @@ function Home() {
       <Navbar />
       <Hero />
       <About />
+      <Doors />
       <Skills />
       <Projects />
       <Certificates />
@@ -82,6 +86,8 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/project/:id" element={<ProjectDetail />} />
+        <Route path="/services/:slug" element={<ServicePage />} />
+        <Route path="/start-project" element={<StartProject />} />
       </Routes>
     </Router>
   );

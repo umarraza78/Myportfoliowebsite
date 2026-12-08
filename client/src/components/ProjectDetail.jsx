@@ -51,6 +51,12 @@ const ProjectDetail = () => {
               <p key={index}>{line}</p>
             ))}
             
+            {project.live && (
+              <a href={project.live} target="_blank" rel="noreferrer" className="btn project-link-btn project-live-btn">
+                Visit Live Site <FaExternalLinkAlt style={{marginLeft: '8px'}} />
+              </a>
+            )}
+
             {project.link && project.link !== "#" && (
               <a href={project.link} target="_blank" rel="noreferrer" className="btn project-link-btn">
                 View Repository <FaExternalLinkAlt style={{marginLeft: '8px'}} />

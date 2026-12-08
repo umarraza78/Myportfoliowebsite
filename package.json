@@ -6,6 +6,7 @@
     "client"
   ],
   "scripts": {
+    "start": "npm --prefix client start",
     "start:client": "cd client && npm start",
     "install-all": "npm install"
   }
